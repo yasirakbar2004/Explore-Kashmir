@@ -1,0 +1,120 @@
+
+/* src/components/Hero/Hero.css */
+
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 550px;
+  overflow: hidden;
+}
+
+/* Season slider */
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 1.8s ease, transform 2.5s ease;
+  pointer-events: none;
+}
+
+.hero-slide.active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 1;
+  pointer-events: auto;
+}
+
+/* Season container */
+.season {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Background videos */
+.season-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  visibility: visible;
+  opacity: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* Dark overlay for readable text */
+.season::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.30);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Text content */
+.overlay {
+  position: relative;
+  z-index: 2;
+  color: white;
+  padding-left: 8%;
+}
+
+.overlay h1 {
+  font-size: 4rem;
+  margin-bottom: 10px;
+}
+
+.overlay p {
+  font-size: 1.3rem;
+  opacity: 0.9;
+}
+
+/* Navigation dots */
+.hero-dots {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.dot.active {
+  background: white;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .overlay {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+
+  .overlay h1 {
+    font-size: 2.5rem;
+  }
+
+  .overlay p {
+    font-size: 1rem;
+  }
+}
